@@ -1,4 +1,11 @@
-import { getStorageToken, getStorageUserId, removeStorageToken, setStorageUserId } from '@/utils/storage';
+import {
+  getStorageToken,
+  getStorageUserId,
+  isTokenExpired,
+  removeStorageToken,
+  removeStorageUserId,
+  setStorageUserId,
+} from '@/utils/storage';
 import { getUserProfileAPI } from '@/apis/user';
 import { useArticleStore } from '@/stores/article';
 import { createRouter, createWebHashHistory } from 'vue-router';
@@ -97,6 +104,13 @@ router.beforeEach(async (to) => {
   }
   const token = getStorageToken();
   if (!token) {
+    return whiteList.includes(to.path) ? true : '/login';
+  }
+  // token 已过期时提前清理登录状态并跳转登录页，避免带着失效 token 请求接口
+  if (isTokenExpired(token)) {
+    removeStorageToken();
+    removeStorageUserId();
+    useArticleStore().loadUserData();
     return whiteList.includes(to.path) ? true : '/login';
   }
   // 刷新页面后若尚未记录用户 id，先获取并记下，确保本地数据按账号隔离

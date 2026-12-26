@@ -12,7 +12,9 @@ import { useArticleStore } from '@/stores/article'
 import { useThemeStore } from '@/stores/theme'
 import { assetUrl } from '@/utils/asset'
 import {
+  getStorageToken,
   getUserStorageItem,
+  isTokenExpired,
   removeStorageToken,
   removeStorageUserId,
   setUserStorageItem,
@@ -25,8 +27,12 @@ import 'vant/es/icon/style'
 const userProfile = ref<UserProfile>()
 
 const getUserProfile = async () => {
-  const res = await getUserProfileAPI()
-  userProfile.value = res.data
+  try {
+    const res = await getUserProfileAPI()
+    userProfile.value = res.data
+  } catch (err) {
+    console.warn('获取用户信息失败:', err)
+  }
 }
 
 getUserProfile()
@@ -117,18 +123,26 @@ const onLogout = async () => {
       confirmButtonText: '确定',
       cancelButtonText: '取消',
     })
-    await logoutAPI()
-    removeStorageToken()
-    removeStorageUserId()
-    // 清空内存中上一个账号的本地数据状态
-    articleStore.loadUserData()
-    // 退出登录后，清空用户信息
-    userProfile.value = undefined
-    // 跳转到登录页
-    router.push('/login')
-  } catch (err) {
-    console.log(err)
+  } catch {
+    return
   }
+  const token = getStorageToken()
+  if (token && !isTokenExpired(token)) {
+    try {
+      await logoutAPI()
+    } catch (err) {
+      // 网络异常等导致接口失败时，仍继续清理本地登录状态
+      console.warn('退出登录接口失败:', err)
+    }
+  }
+  removeStorageToken()
+  removeStorageUserId()
+  // 清空内存中上一个账号的本地数据状态
+  articleStore.loadUserData()
+  // 退出登录后，清空用户信息
+  userProfile.value = undefined
+  // 跳转到登录页
+  router.push('/login')
 }
 
 // 推荐分享弹窗

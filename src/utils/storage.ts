@@ -11,6 +11,26 @@ export const getStorageToken = (): string | null => {
   return localStorage.getItem(TOKEN_KEY)
 }
 
+// 判断 JWT 是否已过期；非 JWT 或无法解析时视为未过期，交由接口校验
+export const isTokenExpired = (token: string): boolean => {
+  try {
+    const payload = token.split('.')[1]
+    if (!payload) return false
+    const base64 = payload.replace(/-/g, '+').replace(/_/g, '/')
+    const padded = base64.padEnd(base64.length + ((4 - (base64.length % 4)) % 4), '=')
+    const json = decodeURIComponent(
+      atob(padded)
+        .split('')
+        .map((c) => `%${c.charCodeAt(0).toString(16).padStart(2, '0')}`)
+        .join(''),
+    )
+    const { exp } = JSON.parse(json)
+    return typeof exp === 'number' && Date.now() >= exp * 1000
+  } catch {
+    return false
+  }
+}
+
 // 移除 token
 export const removeStorageToken = (): void => {
   localStorage.removeItem(TOKEN_KEY)
