@@ -3,9 +3,12 @@ import axios from 'axios'
 import { showFailToast } from 'vant'
 import { getStorageToken } from './storage'
 
+// 后端接口根地址
+export const API_BASE_URL = 'https://interview-api-t.itheima.net'
+
 // 创建一个新的axios实例
 const request = axios.create({
-  baseURL: 'https://interview-api-t.itheima.net/',
+  baseURL: `${API_BASE_URL}/`,
   timeout: 20000,
 })
 

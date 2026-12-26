@@ -2,11 +2,12 @@
   <!-- 收藏 / 喜欢页：卡片样式 -->
   <div v-if="isCard" class="article-item card" @click="goToArticleDetail">
     <div class="head">
-      <van-image class="avatar" round width="38" height="38" :src="article.avatar">
+      <van-image v-if="avatarSrc" class="avatar" round width="38" height="38" :src="avatarSrc">
         <template #error>
           <div class="avatar-fallback">{{ avatarText }}</div>
         </template>
       </van-image>
+      <div v-else class="avatar avatar-fallback">{{ avatarText }}</div>
       <div class="con">
         <p class="title van-ellipsis">{{ article.stem }}</p>
         <p class="other van-ellipsis">{{ article.creator }} · {{ formatDate(article.createdAt) }}</p>
@@ -43,7 +44,12 @@
   <van-cell v-else class="article-item" @click="goToArticleDetail">
     <template #title>
       <div class="head">
-        <img :src="article.avatar" alt="" />
+        <van-image v-if="avatarSrc" class="avatar" round width="40" height="40" :src="avatarSrc">
+          <template #error>
+            <div class="avatar-fallback">{{ avatarText }}</div>
+          </template>
+        </van-image>
+        <div v-else class="avatar avatar-fallback">{{ avatarText }}</div>
         <div class="con">
           <p class="title van-ellipsis">{{ article.stem }}</p>
           <p class="other">{{ article.creator }} | {{ article.createdAt }}</p>
@@ -85,6 +91,7 @@ import { computed } from 'vue'
 import { useArticleStore } from '@/stores/article'
 import { type ArticleRowItem, cancelArticleLikeAPI, cancelArticleCollectAPI } from '@/apis/article'
 import { showSuccessToast, showFailToast } from 'vant'
+import { normalizeRemoteUrl } from '@/utils/asset'
 
 const props = defineProps<{
   article: ArticleRowItem
@@ -121,6 +128,8 @@ const commentCount = computed(() => {
 const formatDate = (value?: string) => (value ? String(value).slice(0, 10) : '')
 
 const avatarText = computed(() => (props.article.creator || '面').slice(0, 1))
+
+const avatarSrc = computed(() => normalizeRemoteUrl(props.article.avatar))
 
 const actionText = computed(() => {
   if (props.isLikePage) return '取消喜欢'
@@ -196,11 +205,27 @@ const handleAction = () => {
 
   .head {
     display: flex;
+    align-items: center;
     img {
       width: 40px;
       height: 40px;
       border-radius: 50%;
       overflow: hidden;
+    }
+    .avatar {
+      flex-shrink: 0;
+    }
+    .avatar-fallback {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #1989fa, #69c0ff);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 600;
     }
     .con {
       flex: 1;
@@ -281,6 +306,12 @@ const handleAction = () => {
 
   .avatar {
     flex-shrink: 0;
+  }
+
+  .avatar.avatar-fallback {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
   }
 
   .avatar-fallback {

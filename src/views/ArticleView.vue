@@ -10,7 +10,19 @@
 
       <!-- 作者信息 -->
       <div class="author-info">
-        <img :src="article.avatar" alt="作者头像" class="author-avatar" />
+        <van-image
+          v-if="authorAvatarSrc"
+          class="author-avatar"
+          round
+          width="40"
+          height="40"
+          :src="authorAvatarSrc"
+        >
+          <template #error>
+            <div class="author-avatar-fallback">{{ authorAvatarText }}</div>
+          </template>
+        </van-image>
+        <div v-else class="author-avatar author-avatar-fallback">{{ authorAvatarText }}</div>
         <span class="author-name">{{ article.creator }}</span>
         <span class="publish-time">{{ article.createdAt }}</span>
       </div>
@@ -125,7 +137,7 @@ import { showFailToast, showSuccessToast } from 'vant'
 import { useArticleStore } from '@/stores/article'
 import { getUserProfileAPI, type UserProfile } from '@/apis/user'
 import { getUserStorageItem } from '@/utils/storage'
-import { assetUrl } from '@/utils/asset'
+import { assetUrl, normalizeRemoteUrl } from '@/utils/asset'
 
 // 响应式数据
 const article = ref<ArticleRowItem | null>(null)
@@ -161,6 +173,10 @@ const commentTextareaRef = ref<HTMLTextAreaElement | null>(null)
 // 点赞、收藏状态
 const isLiked = computed(() => articleStore.isArticleLiked(article.value?.id || ''))
 const isCollected = computed(() => articleStore.isArticleCollected(article.value?.id || ''))
+
+// 作者头像地址与失败兜底文案
+const authorAvatarSrc = computed(() => normalizeRemoteUrl(article.value?.avatar))
+const authorAvatarText = computed(() => (article.value?.creator || '面').slice(0, 1))
 
 // 点击底部「写评论」展开输入框并滚动定位
 const openCommentInput = () => {
@@ -378,10 +394,21 @@ onMounted(async () => {
 }
 
 .author-avatar {
+  flex-shrink: 0;
+  margin-right: 12px;
+}
+
+.author-avatar-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  margin-right: 12px;
+  background: linear-gradient(135deg, #1989fa, #69c0ff);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
 }
 
 .author-name {
