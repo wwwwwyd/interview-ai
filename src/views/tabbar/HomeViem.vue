@@ -2,6 +2,9 @@
 import { getArticlesAPI, type ArticleRowItem } from '@/apis/article'
 import { ref } from 'vue'
 import ArticleItem from '@/components/ArticleItem.vue'
+import router from '@/router/router'
+import { useArticleStore } from '@/stores/article'
+import { removeStorageToken, removeStorageUserId } from '@/utils/storage'
 
 defineOptions({ name: 'HomeView' })
 
@@ -23,6 +26,7 @@ function debounce<T extends (...args: unknown[]) => unknown>(
 const list = ref<ArticleRowItem[]>([])
 const isLoading = ref(false)
 const isFinished = ref(false)
+const isError = ref(false)
 const current = ref(1)
 const sorter = ref<'weight_desc' | undefined>('weight_desc') // 排序字段，推荐传 'weight_desc' 最新：不传
 const searchKey = ref('') // 搜索关键词
@@ -58,25 +62,40 @@ const getArticles = async () => {
   // 记录本次请求的页码，避免并发请求时用错页码导致数据重复
   const requestPage = current.value
   console.log('当前页码:', requestPage)
-  const res = await getArticlesAPI({
-    current: requestPage, // 当前页码
-    pageSize: 10, // 每页数量
-    sorter: sorter.value, // 排序字段
-    keyWord: searchKey.value, // 搜索关键词
-  })
+  try {
+    isError.value = false
+    const res = await getArticlesAPI({
+      current: requestPage, // 当前页码
+      pageSize: 10, // 每页数量
+      sorter: sorter.value, // 排序字段
+      keyWord: searchKey.value, // 搜索关键词
+    })
 
-  const articles = res.data.rows
+    const articles = res.data.rows
 
-  if (requestPage === 1) {
-    list.value = articles
-  } else {
-    list.value.push(...articles)
+    if (requestPage === 1) {
+      list.value = articles
+    } else {
+      list.value.push(...articles)
+    }
+    current.value = requestPage + 1
+    if (current.value > res.data.pageTotal) {
+      isFinished.value = true
+    }
+  } catch (error) {
+    // token 被后端判无效（如过期、在别处重新登录）时清理登录态并回到登录页
+    if ((error as { response?: { status?: number } })?.response?.status === 401) {
+      removeStorageToken()
+      removeStorageUserId()
+      useArticleStore().loadUserData()
+      router.replace('/login')
+      return
+    }
+    // 其他失败（如网络异常）显示错误提示，点击可重试
+    isError.value = true
+  } finally {
+    isLoading.value = false
   }
-  current.value = requestPage + 1
-  if (current.value > res.data.pageTotal) {
-    isFinished.value = true
-  }
-  isLoading.value = false
 }
 // 首次数据由 van-list 自动触发加载，避免与 onMounted 手动请求并发导致重复
 </script>
@@ -119,8 +138,10 @@ const getArticles = async () => {
     <van-list
       class="article-list"
       v-model:loading="isLoading"
+      v-model:error="isError"
       :finished="isFinished"
       @load="getArticles"
+      error-text="加载失败，点击重试"
       finished-text="没有更多了"
     >
       <!-- 文章列表项 -->
