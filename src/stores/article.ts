@@ -82,13 +82,6 @@ export const useArticleStore = defineStore('article', {
     likedArticles: loadFromStorage('likedArticles', new Set<string>()),
     // 收藏的文章ID列表（从localStorage加载）
     collectedArticles: loadFromStorage('collectedArticles', new Set<string>()),
-    // 文章列表相关状态
-    articleList: [] as ArticleRowItem[],
-    currentPage: 1,
-    isLoading: false,
-    isFinished: false,
-    sorter: 'weight_desc' as 'weight_desc' | undefined,
-    searchKey: '',
   }),
 
   actions: {
@@ -187,51 +180,6 @@ export const useArticleStore = defineStore('article', {
     // 检查文章是否已收藏
     isArticleCollected(articleId: string) {
       return this.collectedArticles.has(articleId)
-    },
-
-    // 重置文章列表状态
-    resetArticleList() {
-      this.articleList = []
-      this.currentPage = 1
-      this.isLoading = false
-      this.isFinished = false
-    },
-
-    // 设置排序方式
-    setSorter(value: 'weight_desc' | undefined) {
-      this.sorter = value
-      this.resetArticleList()
-    },
-
-    // 设置搜索关键词
-    setSearchKey(key: string) {
-      this.searchKey = key
-      this.resetArticleList()
-    },
-
-    // 在列表顶部添加新文章
-    addArticleToList(article: ArticleRowItem) {
-      this.articleList.unshift(article)
-    },
-
-    // 更新文章列表
-    updateArticleList(articles: ArticleRowItem[], isAppend: boolean = false) {
-      if (isAppend) {
-        this.articleList.push(...articles)
-      } else {
-        this.articleList = articles
-      }
-      this.currentPage++
-    },
-
-    // 设置加载状态
-    setLoading(loading: boolean) {
-      this.isLoading = loading
-    },
-
-    // 设置结束状态
-    setFinished(finished: boolean) {
-      this.isFinished = finished
     },
   },
 })
