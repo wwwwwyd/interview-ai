@@ -10,8 +10,8 @@ import { VantResolver } from '@vant/auto-import-resolver'
 
 // https://vite.dev/config/
 export default defineConfig({
-  // AtomGit 静态托管访问路径需与仓库名一致（仓库名为 interview-ai）
-  base: '/interview-ai/',
+  // 相对路径，便于 Netlify Drop 等任意静态托管直接部署
+  base: './',
   plugins: [
     vue(),
     vueDevTools(),

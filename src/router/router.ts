@@ -6,7 +6,7 @@ import { createRouter, createWebHashHistory } from 'vue-router';
 const HomeView = () => import('@/views/tabbar/HomeViem.vue');
 
 const router = createRouter({
-  history: createWebHashHistory(import.meta.env.BASE_URL),
+  history: createWebHashHistory(),
   // 进入新页面回到顶部，返回上一页时恢复原来的滚动位置
   scrollBehavior(_to, _from, savedPosition) {
     if (savedPosition) {
