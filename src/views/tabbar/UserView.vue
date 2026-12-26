@@ -10,6 +10,7 @@ import SharePopup from '@/components/SharePopup.vue'
 import LegalPopup from '@/components/LegalPopup.vue'
 import { useArticleStore } from '@/stores/article'
 import { useThemeStore } from '@/stores/theme'
+import { assetUrl } from '@/utils/asset'
 import {
   getUserStorageItem,
   removeStorageToken,
@@ -42,7 +43,7 @@ const registerDate = computed(() => userProfile.value?.createdAt?.slice(0, 10) |
 
 // 本地更换头像（后端无头像更新接口，头像仅保存在本机）
 const AVATAR_KEY = 'userAvatar'
-const avatarUrl = ref(getUserStorageItem(AVATAR_KEY) || '/images/wyd.jpg')
+const avatarUrl = ref(getUserStorageItem(AVATAR_KEY) || assetUrl('/images/wyd.jpg'))
 const avatarInputRef = ref<HTMLInputElement | null>(null)
 
 const triggerAvatarUpload = () => {

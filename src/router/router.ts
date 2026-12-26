@@ -2,7 +2,8 @@ import { getStorageToken, getStorageUserId, removeStorageToken, setStorageUserId
 import { getUserProfileAPI } from '@/apis/user';
 import { useArticleStore } from '@/stores/article';
 import { createRouter, createWebHashHistory } from 'vue-router';
-import HomeView from '@/views/tabbar/HomeViem.vue';
+
+const HomeView = () => import('@/views/tabbar/HomeViem.vue');
 
 const router = createRouter({
   history: createWebHashHistory(import.meta.env.BASE_URL),

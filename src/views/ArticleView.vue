@@ -125,6 +125,7 @@ import { showFailToast, showSuccessToast } from 'vant'
 import { useArticleStore } from '@/stores/article'
 import { getUserProfileAPI, type UserProfile } from '@/apis/user'
 import { getUserStorageItem } from '@/utils/storage'
+import { assetUrl } from '@/utils/asset'
 
 // 响应式数据
 const article = ref<ArticleRowItem | null>(null)
@@ -146,7 +147,7 @@ const fetchUserProfile = async () => {
 // 头像与「我的」页面保持一致：优先使用本地更换过的头像，否则用默认头像
 const getAuthorFromProfile = (profile: UserProfile) => ({
   creator: profile.name || profile.username,
-  avatar: getUserStorageItem('userAvatar') || '/images/wyd.jpg',
+  avatar: getUserStorageItem('userAvatar') || assetUrl('/images/wyd.jpg'),
 })
 
 // 评论相关数据
@@ -275,7 +276,7 @@ const handleSubmitComment = async () => {
   }
   const author = userProfile.value
     ? getAuthorFromProfile(userProfile.value)
-    : { creator: '当前用户', avatar: '/images/wyd.jpg' }
+    : { creator: '当前用户', avatar: assetUrl('/images/wyd.jpg') }
 
   submittingComment.value = true
   try {

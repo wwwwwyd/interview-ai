@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { showToast } from 'vant'
+import { assetUrl } from '@/utils/asset'
 
 const props = defineProps<{
   show: boolean
@@ -61,19 +62,19 @@ const shareTo = (platform: string) => {
       <div class="share-grid">
         <div class="share-item" @click="shareTo('微信')">
           <div class="share-icon">
-            <img src="/images/weixin.jpg" alt="微信" />
+            <img :src="assetUrl('/images/weixin.jpg')" alt="微信" />
           </div>
           <span class="share-label">微信</span>
         </div>
         <div class="share-item" @click="shareTo('QQ')">
           <div class="share-icon">
-            <img src="/images/qq.png" alt="QQ" />
+            <img :src="assetUrl('/images/qq.png')" alt="QQ" />
           </div>
           <span class="share-label">QQ</span>
         </div>
         <div class="share-item" @click="shareTo('小红书')">
           <div class="share-icon">
-            <img src="/images/xiaohongshu.jpg" alt="小红书" />
+            <img :src="assetUrl('/images/xiaohongshu.jpg')" alt="小红书" />
           </div>
           <span class="share-label">小红书</span>
         </div>

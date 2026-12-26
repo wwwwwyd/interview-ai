@@ -10,7 +10,8 @@ import { VantResolver } from '@vant/auto-import-resolver'
 
 // https://vite.dev/config/
 export default defineConfig({
-  base: './',
+  // AtomGit 静态托管访问路径需与仓库名一致（仓库名为 interview-ai）
+  base: '/interview-ai/',
   plugins: [
     vue(),
     vueDevTools(),
