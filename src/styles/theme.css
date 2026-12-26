@@ -1,0 +1,269 @@
+/* 主题变量：浅色默认值 */
+:root {
+  --app-bg: #f5f5f5;
+  --app-card-bg: #ffffff;
+  --app-field-bg: #f7f8fa;
+  --app-text: #323233;
+  --app-text-2: #646566;
+  --app-text-3: #969799;
+  --app-border: #f0f0f0;
+}
+
+/* 深色模式变量 */
+html.dark {
+  --app-bg: #0f0f10;
+  --app-card-bg: #1c1c1e;
+  --app-field-bg: #2a2a2d;
+  --app-text: #f5f5f5;
+  --app-text-2: #b0b1b4;
+  --app-text-3: #8a8a8e;
+  --app-border: #2c2c2e;
+  color-scheme: dark;
+}
+
+html.dark body {
+  background-color: #0f0f10;
+  color: #f5f5f5;
+}
+
+/* ========== 首页 ========== */
+html.dark .home-view .my-nav {
+  background: #1c1c1e;
+}
+
+html.dark .home-view .my-nav > a {
+  color: #b0b1b4;
+}
+
+html.dark .home-view .my-nav > a.active {
+  color: #f5f5f5;
+}
+
+html.dark .home-view .my-nav > a::after {
+  background: #f5f5f5;
+}
+
+html.dark .home-view .my-nav .search-container .van-search {
+  --van-search-background: #1c1c1e;
+  --van-search-content-background: #2a2a2d;
+  --van-search-text-color: #f5f5f5;
+}
+
+/* ========== 文章列表项 ========== */
+html.dark .article-item.card {
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+html.dark .article-item .head .con p.title {
+  color: #f5f5f5;
+}
+
+html.dark .article-item .head .con p.other,
+html.dark .article-item .body,
+html.dark .article-item .foot {
+  color: #b0b1b4;
+}
+
+html.dark .article-item .foot {
+  border-top-color: #2c2c2e;
+}
+
+html.dark .article-item .comments-section {
+  background-color: #262628;
+}
+
+html.dark .article-item .comments-section .comments-title {
+  color: #b0b1b4;
+}
+
+html.dark .article-item .comments-section .comment-item {
+  color: #e6e6e8;
+}
+
+/* ========== 文章详情页 ========== */
+html.dark .article-view {
+  background-color: #0f0f10;
+}
+
+html.dark .article-content {
+  background-color: #1c1c1e;
+}
+
+html.dark .article-title,
+html.dark .author-name,
+html.dark .article-body,
+html.dark .comment-header h3,
+html.dark .comment-author,
+html.dark .comment-text {
+  color: #f5f5f5;
+}
+
+html.dark .publish-time,
+html.dark .comment-time,
+html.dark .no-comments {
+  color: #8a8a8e;
+}
+
+html.dark .article-stats {
+  color: #b0b1b4;
+  border-top-color: #2c2c2e;
+}
+
+html.dark .comment-section {
+  border-top-color: #2c2c2e;
+}
+
+html.dark .comment-editor {
+  background-color: #2a2a2d;
+}
+
+html.dark .comment-editor:focus-within {
+  background-color: #1c1c1e;
+  border-color: #fa6d1d;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+
+html.dark .comment-textarea {
+  color: #f5f5f5;
+}
+
+html.dark .comment-textarea::placeholder,
+html.dark .comment-count {
+  color: #8a8a8e;
+}
+
+html.dark .btn-cancel {
+  color: #b0b1b4;
+}
+
+html.dark .btn-cancel:active {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+html.dark .comment-item {
+  border-bottom-color: #2c2c2e;
+}
+
+html.dark .action-bar {
+  background-color: #1c1c1e;
+  box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.45);
+}
+
+html.dark .comment-trigger {
+  background-color: #2a2a2d;
+}
+
+html.dark .action-item {
+  color: #b0b1b4;
+}
+
+/* ========== 我的页面 ========== */
+html.dark .profile-card {
+  background: linear-gradient(135deg, #1b2b3d 0%, #1c1c1e 70%);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+}
+
+html.dark .avatar-ring img {
+  border-color: #1c1c1e;
+  background-color: #1c1c1e;
+}
+
+html.dark .avatar-edit-badge {
+  border-color: #1c1c1e;
+}
+
+html.dark .btn-cell {
+  background-color: #1c1c1e;
+}
+
+html.dark .btn-cell:active {
+  background-color: #2a2a2d;
+}
+
+/* ========== 弹窗与表单 ========== */
+html.dark .popup-title,
+html.dark .email-title,
+html.dark .chat-title-main,
+html.dark .service-name,
+html.dark .form-label,
+html.dark .email-value {
+  color: #f5f5f5;
+}
+
+html.dark .service-time,
+html.dark .service-tip,
+html.dark .email-label,
+html.dark .email-content-label,
+html.dark .share-tip {
+  color: #8a8a8e;
+}
+
+html.dark .share-label {
+  color: #b0b1b4;
+}
+
+html.dark .form-field,
+html.dark .email-textarea,
+html.dark .service,
+html.dark .chat-input {
+  background-color: #2a2a2d;
+}
+
+html.dark .share-icon {
+  background-color: #2a2a2d;
+  box-shadow: none;
+}
+
+html.dark .share-icon-copy {
+  background-color: #323233;
+}
+
+html.dark .service-avatar,
+html.dark .chat-avatar {
+  background-color: #1b2b3d;
+}
+
+html.dark .quick-chip {
+  background-color: #1b2b3d;
+  color: #6cb2ff;
+}
+
+/* ========== 客服聊天 ========== */
+html.dark .chat-header,
+html.dark .chat-quick,
+html.dark .chat-input-bar,
+html.dark .email-row,
+html.dark .bubble-action {
+  border-color: #2c2c2e;
+}
+
+html.dark .chat-back {
+  color: #f5f5f5;
+}
+
+html.dark .chat-messages {
+  background-color: #111113;
+}
+
+html.dark .chat-quick,
+html.dark .chat-input-bar {
+  background-color: #1c1c1e;
+}
+
+html.dark .chat-bubble {
+  background-color: #2a2a2d;
+  color: #f5f5f5;
+}
+
+html.dark .chat-row.user .chat-bubble {
+  background-color: #1989fa;
+  color: #fff;
+}
+
+html.dark .chat-bubble.typing {
+  color: #8a8a8e;
+}
+
+html.dark .bubble-action {
+  color: #6cb2ff;
+}
