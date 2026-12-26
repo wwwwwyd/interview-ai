@@ -48,26 +48,3 @@ export const getUserProfileAPI = (): Promise<ServiceResponse<UserProfile>> => {
 export const logoutAPI = () => {
   return request.get('/h5/user/logout')
 }
-
-// 修改头像接口参数类型
-interface UpdateAvatarData {
-  avatar: string
-}
-
-// 修改头像接口
-export const updateAvatarAPI = (data: UpdateAvatarData): Promise<ServiceResponse<UserProfile>> => {
-  return request.post('/h5/user/update-avatar', data)
-}
-
-// 修改密码接口参数类型
-interface UpdatePasswordData {
-  oldPassword: string
-  newPassword: string
-}
-
-// 修改密码接口
-export const updatePasswordAPI = (
-  data: UpdatePasswordData,
-): Promise<ServiceResponse<UserProfile>> => {
-  return request.post('/h5/user/update-password', data)
-}

@@ -123,15 +123,3 @@ export const cancelArticleCollectAPI = (articleId: string) => {
     optType: 2, // 表示收藏
   })
 }
-
-// 发布文章参数
-export interface PublishArticleParams {
-  title: string
-  stem: string
-  content: string
-}
-
-// 发布文章
-export const publishArticleAPI = (params: PublishArticleParams) => {
-  return request.post('/h5/interview/publish', params)
-}
