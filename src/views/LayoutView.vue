@@ -10,7 +10,9 @@
   </div>
 </template>
 
-<script setup lang="ts"></script>
+<script setup lang="ts">
+defineOptions({ name: 'LayoutView' })
+</script>
 
 <style scoped>
 .layout-view {
