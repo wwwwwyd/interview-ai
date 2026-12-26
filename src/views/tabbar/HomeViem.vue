@@ -3,6 +3,8 @@ import { getArticlesAPI, type ArticleRowItem } from '@/apis/article'
 import { ref } from 'vue'
 import ArticleItem from '@/components/ArticleItem.vue'
 
+defineOptions({ name: 'HomeView' })
+
 // 防抖函数
 function debounce<T extends (...args: unknown[]) => unknown>(
   fn: T,
